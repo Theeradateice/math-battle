@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport optimized for mobile gaming platforms -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Math Battle Arena - Challenge Your Brain!</title>
+    
+    <!-- Poki SDK - Required for Poki.com -->
+    <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen active">
+        <div class="container">
+            <!-- Logo & Title -->
+            <div class="logo-section">
+                <div class="logo-icon">🧮</div>
+                <h1 class="game-title">Math Battle</h1>
+                <p class="game-subtitle">Challenge the Best!</p>
+            </div>
+
+            <!-- Menu Buttons -->
+            <div class="menu-buttons">
+                <button class="btn btn-primary" id="play-btn">
+                    <span class="btn-icon">▶</span>
+                    <span>PLAY</span>
+                </button>
+                <button class="btn btn-secondary" id="how-to-play-btn">
+                    <span class="btn-icon">?</span>
+                    <span>HOW TO PLAY</span>
+                </button>
+            </div>
+
+            <!-- Leaderboard Preview -->
+            <div class="leaderboard-preview">
+                <h3>🏆 Top Players</h3>
+                <div id="leaderboard-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="how-to-play-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal">×</button>
+            <h2>📖 How to Play</h2>
+            <div class="instructions">
+                <div class="instruction-item">
+                    <span class="instruction-number">1</span>
+                    <div class="instruction-text">
+                        <h4>Answer Math Questions</h4>
+                        <p>Solve addition, subtraction, multiplication, and division problems as fast as you can!</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-number">2</span>
+                    <div class="instruction-text">
+                        <h4>Beat the Clock</h4>
+                        <p>You have 20 seconds per round. The timer changes color as time runs out!</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-number">3</span>
+                    <div class="instruction-text">
+                        <h4>Watch Your Hearts</h4>
+                        <p>You have 3 lives. Wrong answers cost you a heart. Lose all hearts and it's GAME OVER!</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-number">4</span>
+                    <div class="instruction-text">
+                        <h4>Climb the Leaderboard</h4>
+                        <p>Each correct answer gives you +10 points. Can you beat the top players?</p>
+                    </div>
+                </div>
+                <div class="instruction-tip">
+                    <strong>💡 Pro Tip:</strong> Questions get harder as your score increases. Start with easy ones and level up!
+                </div>
+            </div>
+            <button class="btn btn-primary" id="got-it-btn">GOT IT!</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <!-- Game Header -->
+            <div class="game-header">
+                <div class="score-display">
+                    <span class="score-label">SCORE</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="lives-display" id="lives">
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                </div>
+            </div>
+
+            <!-- Timer Bar -->
+            <div class="timer-container">
+                <div class="timer-bar" id="timer-bar"></div>
+                <div class="timer-text" id="timer-text">20</div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="question-box">
+                <div class="question" id="question">5 + 3 = ?</div>
+            </div>
+
+            <!-- Answer Options -->
+            <div class="answers-grid" id="answers-grid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Mini Leaderboard (In-Game) -->
+            <div class="mini-leaderboard">
+                <h4>🏆 Current Rank</h4>
+                <div id="mini-leaderboard-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="screen">
+        <div class="container">
+            <div class="game-over-content">
+                <h1 class="game-over-title">GAME OVER!</h1>
+                
+                <div class="final-score-box">
+                    <p class="final-score-label">Your Score</p>
+                    <p class="final-score-value" id="final-score">0</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="correct-answers">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-value" id="wrong-answers">0</div>
+                        <div class="stat-label">Wrong</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-value" id="accuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+
+                <div class="encouragement-message" id="encouragement">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Final Leaderboard -->
+                <div class="final-leaderboard">
+                    <h3>🏆 Final Rankings</h3>
+                    <div id="final-leaderboard-list">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="game-over-buttons">
+                    <button class="btn btn-primary" id="play-again-btn">
+                        <span class="btn-icon">🔄</span>
+                        <span>PLAY AGAIN</span>
+                    </button>
+                    <button class="btn btn-secondary" id="home-btn">
+                        <span class="btn-icon">🏠</span>
+                        <span>HOME</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Y8 API - Will load automatically on Y8.com -->
+    <!-- No need to manually include, Y8 injects it automatically -->
+    
+    <!-- Link JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
